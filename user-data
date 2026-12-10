@@ -1,0 +1,56 @@
+#cloud-config
+{
+  "hostname": "sha1.calderone.com",
+  "fqdn": "sha1.calderone.com",
+  "manage_etc_hosts": true,
+  "ssh_pwauth": true,
+  "disable_root": false,
+  "users": [
+    {
+      "name": "root",
+      "hashed_passwd": "$6$k.EfzjLUPEGXcz0v$687mGQC03jyXQahlO0gKDcuVAZqNqRgtM/KCxzhixtcty2X2.Pk4orjAghREG9MPmjgxAvZGktRx3iwTvPcr71",
+      "lock_passwd": false
+    },
+    {
+      "name": "vaadmin",
+      "ssh_authorized_keys": [],
+      "hashed_passwd": "$6$k.EfzjLUPEGXcz0v$687mGQC03jyXQahlO0gKDcuVAZqNqRgtM/KCxzhixtcty2X2.Pk4orjAghREG9MPmjgxAvZGktRx3iwTvPcr71",
+      "lock_passwd": false
+    }
+  ],
+  "ntp": {
+    "enabled": true,
+    "ntp_client": "chrony",
+    "servers": [
+      "pool.ntp.org"
+    ]
+  },
+  "write_files": [
+    {
+      "path": "/etc/NetworkManager/conf.d/90-dns-none.conf",
+      "permissions": "0644",
+      "content": "[main]\ndns=none\n"
+    },
+    {
+      "path": "/etc/resolv.conf",
+      "permissions": "0644",
+      "content": "nameserver 192.168.33.1\n"
+    },
+    {
+      "path": "/etc/ssh/sshd_config.d/00-allow-root.conf",
+      "permissions": "0644",
+      "content": "PermitRootLogin yes\nPasswordAuthentication yes\n"
+    }
+  ],
+  "runcmd": [
+    "systemctl reload NetworkManager",
+    "printf 'nameserver 192.168.33.1\n' > /etc/resolv.conf",
+    "systemctl unmask sshd",
+    "systemctl enable --now sshd",
+    "systemctl restart sshd",
+    "firewall-cmd --add-service=ssh --permanent",
+    "firewall-cmd --reload",
+    "printf 'network: {config: disabled}\n' > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg",
+    "printf 'export PS1=\"[\\\\u@\\\\h \\\\w]\\\\$ \"\n' >> /root/.bashrc"
+  ]
+}

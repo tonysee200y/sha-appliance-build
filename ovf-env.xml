@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Environment
+     xmlns="http://schemas.dmtf.org/ovf/environment/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xmlns:oe="http://schemas.dmtf.org/ovf/environment/1"
+     oe:id="">
+   <PlatformSection>
+      <Kind>KVM</Kind>
+      <Version>1.0</Version>
+      <Vendor>QEMU</Vendor>
+      <Locale>en</Locale>
+   </PlatformSection>
+   <PropertySection>
+      <Property oe:key="va.hostname" oe:value="sha1.calderone.com"/>
+      <Property oe:key="va.ip_address" oe:value=""/>
+      <Property oe:key="va.netmask" oe:value="24"/>
+      <Property oe:key="va.gateway" oe:value=""/>
+      <Property oe:key="va.dns1" oe:value=""/>
+      <Property oe:key="va.dns2" oe:value=""/>
+      <Property oe:key="va.vaadmin_password_hash" oe:value="$6$k.EfzjLUPEGXcz0v$687mGQC03jyXQahlO0gKDcuVAZqNqRgtM/KCxzhixtcty2X2.Pk4orjAghREG9MPmjgxAvZGktRx3iwTvPcr71"/>
+      <Property oe:key="va.ssh_authorized_keys" oe:value=""/>
+      <Property oe:key="va.ntp_server" oe:value="pool.ntp.org"/>
+      <Property oe:key="va.repo_base_url" oe:value=""/>
+      <Property oe:key="va.product_channel" oe:value="stable"/>
+   </PropertySection>
+</Environment>
