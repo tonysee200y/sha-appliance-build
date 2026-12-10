@@ -40,6 +40,16 @@
       "path": "/etc/ssh/sshd_config.d/00-allow-root.conf",
       "permissions": "0644",
       "content": "PermitRootLogin yes\nPasswordAuthentication yes\n"
+    },
+    {
+      "path": "/etc/cloud/cloud.cfg.d/99-disable-network-config.cfg",
+      "permissions": "0644",
+      "content": "network: {config: disabled}\n"
+    },
+    {
+      "path": "/etc/profile.d/custom-prompt.sh",
+      "permissions": "0644",
+      "content": "export PS1='[\\u@\\h \\w]\\$ '\n"
     }
   ],
   "runcmd": [
@@ -50,7 +60,6 @@
     "systemctl restart sshd",
     "firewall-cmd --add-service=ssh --permanent",
     "firewall-cmd --reload",
-    "printf 'network: {config: disabled}\n' > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg",
-    "printf 'export PS1=\"[\\\\u@\\\\h \\\\w]\\\\$ \"\n' >> /root/.bashrc"
+    "mount -o ro /dev/disk/by-label/cidata /mnt && install -m 0755 /mnt/sha-ctl.sh /usr/local/bin/sha-ctl.sh && umount /mnt"
   ]
 }

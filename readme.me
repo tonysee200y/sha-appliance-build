@@ -1,0 +1,37 @@
+Steps to create new sha1.calderone.com system
+
+from /home/tony/mydownloads/sha-kvm
+
+0) Delete existing vm from virt manager (including storage files)
+
+1) remove previous config iso file
+
+sudo rm -f cidata.iso
+
+2) create new iso file with updated meta-data, user-data, network-config, sha-ctl.sh
+
+mkisofs -o ~/mydownloads/sha-kvm/cidata.iso -V "cidata" -J -r \
+  ~/mydownloads/sha-kvm/meta-data \
+  ~/mydownloads/sha-kvm/user-data \
+  ~/mydownloads/sha-kvm/network-config \
+  ~/mydownloads/sha-kvm/sha-ctl.sh
+
+3) creat sha1.qcow2 file 
+
+sudo qemu-img convert -f vmdk -O qcow2 \
+~/mydownloads/ova-extracted/va-framework-2026.9.0.255905-disk1.vmdk \
+ /apps/vm/sha1-new.qcow2
+
+4) Create vm in virt manager
+-import existing disk image and select /app/vm/sha1-new.qcow2 as existing storage path.
+-Operating system = rocket linux 10
+-Memory-16384, CPUs-8
+-system name sha1
+-Network selection 192.168.33
+-Select Customize configuration before install
+-Add hardware, Storage device cdrom /home/tony/mydownload/sha-kvm/cidata.iso
+-For disk (VirtID Disk 1) advanced option. Cache mode: none  Discard mode: unmap io=native
+  <driver name="qemu" type="qcow2" cache="none" io="native" discard="unmap"/> 
+
+5) Begin installation
+
