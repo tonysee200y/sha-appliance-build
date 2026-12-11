@@ -35,3 +35,19 @@ sudo qemu-img convert -f vmdk -O qcow2 \
 
 5) Begin installation
 
+
+-- 
+After installing product I see this error. 
+
+Failed:
+  csp-2026.9.0-4132.x86_64
+  csp-2026.9.1-4399.x86_64  
+
+# 1. Confirm the node is Ready
+kubectl get nodes
+
+# 2. Complete the csp upgrade
+dnf upgrade -y csp
+
+# 3. Uncordon the node so pods can schedule cleanly
+kubectl uncordon sha1.calderone.com
